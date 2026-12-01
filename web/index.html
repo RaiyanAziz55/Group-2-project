@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>TriGuard | Security operations sandbox</title>
+  <meta name="description" content="TriGuard classroom sandbox for a Red, Blue and Green security workflow">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>TriGuard</strong><small>Security operations</small></div></div>
+      <div class="workspace-label">Northgate Logistics <span>Sandbox</span></div>
+      <nav aria-label="Main navigation">
+        <a href="#overview" class="nav-link active" data-view="overview">Overview</a>
+        <a href="#investigation" class="nav-link" data-view="investigation">Investigation <span id="incident-nav-count">0</span></a>
+        <a href="#approvals" class="nav-link" data-view="approvals">Approvals <span id="approval-nav-count">0</span></a>
+        <a href="#audit" class="nav-link" data-view="audit">Audit trail</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <p>Authorized range <code>10.20.0.0/16</code></p>
+        <p>All activity is simulated. No live systems or external services are connected.</p>
+      </div>
+    </aside>
+    <div class="content">
+      <header class="topbar">
+        <div><span class="breadcrumb">Northgate Logistics</span><span class="slash">/</span><span id="breadcrumb-current">Overview</span></div>
+        <div class="topbar-right"><span class="simulation-tag">Classroom sandbox</span><span id="system-status" class="system-status">Ready</span></div>
+      </header>
+      <main id="main">
+        <section id="overview" class="view active" aria-labelledby="overview-title">
+          <div class="page-heading"><div><div class="eyebrow">Red · Blue · Green</div><h1 id="overview-title">Security loop</h1><p>Follow one evidence backed incident from telemetry to verified risk reduction.</p></div><button id="run-button" class="button primary" type="button">Run analysis</button></div>
+          <div class="notice"><span class="notice-icon">i</span><div><strong>Simulated environment</strong><span>This is a deterministic proof of concept. Decisions change sandbox state only.</span></div></div>
+          <div class="metrics" id="metrics"></div>
+          <div class="overview-grid">
+            <section class="panel path-panel"><div class="panel-head"><div><p class="section-kicker">Red agent</p><h2>Attack path</h2></div><span id="path-status" class="quiet-tag">Awaiting analysis</span></div><div id="path-visual"></div></section>
+            <section class="panel loop-panel"><div class="panel-head"><div><p class="section-kicker">Workflow</p><h2>Decision trail</h2></div></div><div id="workflow"></div></section>
+          </div>
+          <div class="lower-grid"><section class="panel"><div class="panel-head"><div><p class="section-kicker">Blue agent</p><h2>Incident assessment</h2></div><button class="text-button" data-go="investigation" type="button">View evidence</button></div><div id="incident-summary"></div></section><section class="panel"><div class="panel-head"><div><p class="section-kicker">Green agent</p><h2>Remediation</h2></div><button class="text-button" data-go="approvals" type="button">Review plan</button></div><div id="plan-summary"></div></section></div>
+        </section>
+        <section id="investigation" class="view" aria-labelledby="investigation-title">
+          <div class="page-heading"><div><div class="eyebrow">Blue agent + Red agent</div><h1 id="investigation-title">Investigation</h1><p>Telemetry, provenance, and the reasoning behind the attack path.</p></div></div>
+          <div class="investigation-grid"><section class="panel"><div class="panel-head"><div><p class="section-kicker">Input records</p><h2>Telemetry timeline</h2></div><span class="quiet-tag">3 sample events</span></div><div id="telemetry-list"></div></section><section class="panel"><div class="panel-head"><div><p class="section-kicker">Analysis</p><h2>Evidence and coverage</h2></div></div><div id="evidence-detail"></div></section></div>
+          <section class="panel policy-panel"><div class="panel-head"><div><p class="section-kicker">Trust and control</p><h2>Scope guard</h2></div></div><p>Try an authorized target and an outside target. The policy engine checks the request before a tool could act.</p><div class="policy-controls"><label for="target-input">Target IP</label><input id="target-input" value="10.20.1.10" inputmode="decimal" autocomplete="off"><button id="check-scope" type="button" class="button secondary">Check validation right</button></div><div id="policy-result" class="policy-result" aria-live="polite">No policy check yet</div></section>
+        </section>
+        <section id="approvals" class="view" aria-labelledby="approvals-title"><div class="page-heading"><div><div class="eyebrow">Green agent + human gateway</div><h1 id="approvals-title">Remediation approval</h1><p>Review the proposed change, its impact, and its rollback before verification.</p></div></div><div id="approval-detail"></div></section>
+        <section id="audit" class="view" aria-labelledby="audit-title"><div class="page-heading"><div><div class="eyebrow">Trust and control</div><h1 id="audit-title">Audit trail</h1><p>Each event includes the previous record's hash so changes to the chain are detectable.</p></div><button id="verify-audit" type="button" class="button secondary">Verify chain</button></div><div class="panel"><div class="audit-head"><span id="audit-integrity">Chain valid</span><span id="audit-count">1 record</span></div><div id="audit-list"></div></div></section>
+      </main>
+      <footer class="footer"><span>Project TriGuard · SEG 4105 Team 2</span><div><button id="reset-button" class="footer-button" type="button">Reset scenario</button><button id="stop-button" class="footer-button danger" type="button">Stop agents</button></div></footer>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
